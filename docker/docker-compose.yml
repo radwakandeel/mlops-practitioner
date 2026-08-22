@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: radwakandeel/prodml-api:0.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      - PRODML_MODEL_PATH=models/baseline.pkl
+    volumes:
+      - ../models:/app/models
+    restart: unless-stopped

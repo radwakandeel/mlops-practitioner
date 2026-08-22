@@ -1,3 +1,4 @@
+import logging
 import os
 import pickle
 
@@ -7,6 +8,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 from prodml.config import settings
 from prodml.data import clean_data, load_raw_data, split_data
 from prodml.features import engineer_features, fit_vectorizer, prepare_dicts
+from prodml.logging_conf import setup_logging
+
+logger = logging.getLogger(__name__)
 
 
 def train() -> tuple[float, float]:
@@ -39,8 +43,8 @@ def train() -> tuple[float, float]:
     rmse = mean_squared_error(y_val, y_pred) ** 0.5
     mae = mean_absolute_error(y_val, y_pred)
 
-    print(f"Validation RMSE: {rmse:.3f}")
-    print(f"Validation MAE: {mae:.3f}")
+    logger.info(f"Validation RMSE: {rmse:.3f}")
+    logger.info(f"Validation MAE: {mae:.3f}")
 
     os.makedirs(os.path.dirname(settings.model_path), exist_ok=True)
     with open(settings.model_path, "wb") as f_out:
@@ -50,6 +54,7 @@ def train() -> tuple[float, float]:
 
 
 def main() -> None:
+    setup_logging()
     train()
 
 

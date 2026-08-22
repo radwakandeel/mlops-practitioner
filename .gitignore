@@ -220,3 +220,4 @@ __marimo__/
 # Project-specific: raw data and model artifacts (tracked via DVC in Module 2)
 data/raw/*.parquet
 models/*.pkl
+models/*.onnx

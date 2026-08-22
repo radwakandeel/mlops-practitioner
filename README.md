@@ -52,6 +52,8 @@ docker compose -f docker/docker-compose.yml up
 ```
 
 ## Repository Structure
+
+```
 mlops-practitioner/
 ├── README.md
 ├── pyproject.toml
@@ -80,6 +82,7 @@ mlops-practitioner/
 ├── models/ # trained artifacts (gitignored)
 ├── data/raw/ # raw parquet data (gitignored)
 └── reports/module-1.md # metrics, benchmarks, maturity self-assessment
+```
 
 ## Model
 

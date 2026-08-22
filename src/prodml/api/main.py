@@ -1,3 +1,4 @@
+import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -5,11 +6,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-
-from prodml.config import settings
-from prodml.logging_conf import correlation_id_var, setup_logging
-from prodml.predict import DurationPredictor
-import logging
 
 from prodml.api.schemas import (
     BatchPredictionRequest,
@@ -19,6 +15,9 @@ from prodml.api.schemas import (
     PredictionRequest,
     PredictionResponse,
 )
+from prodml.config import settings
+from prodml.logging_conf import correlation_id_var, setup_logging
+from prodml.predict import DurationPredictor
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -58,7 +57,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 @app.exception_handler(Exception)
 async def generic_exception_handler(request: Request, exc: Exception):
-    logger.error(f"Unhandled error: {exc}", exc_info=True)
+    logger.error(f"Unhandled error: {exc}")
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error"},

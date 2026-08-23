@@ -1,0 +1,14 @@
+.git
+.venv
+notebooks/
+data/
+tests/
+__pycache__
+*.ipynb
+.pytest_cache
+.ruff_cache
+.mypy_cache
+htmlcov
+.coverage
+reports/
+scripts_check_onnx_parity.py
